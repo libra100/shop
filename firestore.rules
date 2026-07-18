@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 允許任何人讀取商品列表
+    match /products/{productId} {
+      allow read: if true;
+      
+      // 只有具備 admin 權限的使用者可以進行新增、修改與刪除
+      allow create, update, delete: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}

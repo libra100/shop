@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON_LUXE - New Arrivals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Geist:wght@600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#e9ddff",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface": "#131315",
+                        "surface-bright": "#39393b",
+                        "background": "#131315",
+                        "secondary": "#d1bcff",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "inverse-on-surface": "#313032",
+                        "surface-container": "#201f21",
+                        "tertiary-container": "#ffd93d",
+                        "on-primary-container": "#006b71",
+                        "on-tertiary": "#3b2f00",
+                        "outline": "#849495",
+                        "secondary-container": "#7000ff",
+                        "tertiary": "#fff7e9",
+                        "primary-container": "#00f3ff",
+                        "tertiary-fixed-dim": "#e8c426",
+                        "tertiary-fixed": "#ffe173",
+                        "surface-container-low": "#1c1b1d",
+                        "error": "#ffb4ab",
+                        "primary": "#e3fdff",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#002022",
+                        "inverse-surface": "#e5e1e4",
+                        "on-surface-variant": "#b9cacb",
+                        "outline-variant": "#3a494b",
+                        "surface-container-highest": "#353437",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#ddcdff",
+                        "primary-fixed-dim": "#00dce6",
+                        "on-primary": "#00373a",
+                        "on-surface": "#e5e1e4",
+                        "inverse-primary": "#00696f",
+                        "surface-container-high": "#2a2a2c",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-tertiary-container": "#725e00",
+                        "on-background": "#e5e1e4",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004f53",
+                        "on-secondary": "#3c0090",
+                        "on-secondary-fixed": "#23005b",
+                        "primary-fixed": "#6ff6ff",
+                        "surface-tint": "#00dce6",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "on-tertiary-fixed-variant": "#554500",
+                        "surface-variant": "#353437",
+                        "surface-dim": "#131315"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        unit: "4px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Geist"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "display-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "800" }],
+                        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "700" }]
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .dark .glass-card {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow:hover, .neon-glow:active {
+            box-shadow: 0 0 10px #00F3FF;
+            border-color: #00F3FF;
+            filter: brightness(1.1);
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background noise-bg min-h-screen flex flex-col font-body-lg text-body-lg">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/10 dark:bg-black/10 backdrop-blur-[15px] border-b border-white/15 shadow-sm text-primary-fixed dark:text-primary-fixed-dim font-body-lg text-body-lg flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 transition-transform duration-200">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary dark:text-primary-fixed">NEON_LUXE</div>
+<div class="flex gap-6 items-center">
+<span class="material-symbols-outlined hover:scale-105 transition-transform duration-200 cursor-pointer" data-icon="shopping_cart">shopping_cart</span>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Hero Header -->
+<header class="mb-12 text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 animate-fade-in-up">New Arrivals</h1>
+<p class="text-on-surface-variant max-w-2xl animate-fade-in-up" style="animation-delay: 0.1s;">Discover the latest in high-end, cyberpunk-inspired technology and accessories designed for the modern era.</p>
+</header>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.2s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Cyberpunk Headphones" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A sleek, high-tech pair of cyberpunk headphones resting on a glass pedestal. The background is a dark, moody studio setting with neon cyan and magenta rim lighting. The headphones have glowing angular accents and a premium matte black finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5eKOl4VeVvz6B0fjb4x8b6TzDOc1zAifZtQDv2Xd06IzJf1ABGspizgUxDwCTnvy_KdRJMp5zpLejrokr4r438HvDz5bWGZPYY5515LKvCQ5vYTW8DhrCPqkj2xIwRdEIM858mZzDf9S5XiRGGJvphw68urcf7dtUNbNbpBypvM4nxknrVrzkMZY-umihHpMFTP-MrFMaTok9c4sX3iPdf6lv1HG6PPcSNICoH6qzsorSe90B-RJVS7DaSaMD5Nsyy77F9CHizy8"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+<span class="absolute top-2 left-2 px-2 py-1 bg-white/20 backdrop-blur-md rounded-full font-label-caps text-label-caps text-white border border-white/20">NEW</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Cyberpunk Headphones</h3>
+<p class="text-primary-fixed-dim font-bold">$299.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.3s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Glass VR Goggles" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A futuristic VR headset made of translucent glass and brushed aluminum. It sits on a dark reflective surface. Soft ambient light highlights the delicate holographic interface projected faintly above it. The aesthetic is ultra-modern, clean, and high-fidelity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVNsO5ip4dARiCMu4KLkCYe-eCrShFZ_MsVNJ0ghnelR0hz47eic5FGuyOH26cpE1k41xMV6_1UG4Sn01Vgg6QpbbwQfRksNIQG5U1vyScDL8UERtslNj4kKRKHZBwrS4ikGg83cK09iS6YMg4Evb_igDh1AUYwjB7RDUnHGAQupjUu9Apvp66em0VJhofxRl9TCvy8PlENpGzMUgZVr9n8bOjThvgkW3IVwR4D2xp2LMMI1DpSnC8c0OOyQe0WUUDI1aN8Bf-0fY"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Glass VR Goggles</h3>
+<p class="text-primary-fixed-dim font-bold">$499.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.4s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Neon Smartwatch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A glowing neon smartwatch floating in mid-air against a pitch-black background. The watch face displays a complex, luminous cyan digital interface. The strap is a semi-transparent mesh that catches the ethereal light, conveying a sense of luxury tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0Tvp7ycKgADHJ-C-o0qc_Q7M7QD8SDflg_wLUP_vOo47mQsxzNug7FoSIJTiXMLO-Q1LkiJIUO7SW76yfJ1NGQ39cHilEZQf4P5wd1QMPT3xL1AZXp2UmIxvi8UHaBB-qfoJdST-ROWyhwamiZABelQei9k9UMz5pNF2hXnu7RNWMostEUcp6EFuQIAcgNJsSiPuhn9Iv5jtBoH6pmano47p7FS-b2j6MQfcAAVar0vrETjAkw54gUlsBsx6a_-f6DXAniP5dqLQ"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+<span class="absolute top-2 left-2 px-2 py-1 bg-white/20 backdrop-blur-md rounded-full font-label-caps text-label-caps text-white border border-white/20">TRENDING</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Neon Smartwatch</h3>
+<p class="text-primary-fixed-dim font-bold">$189.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.5s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Haptic Core Glove" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="An advanced haptic feedback glove featuring glowing fiber-optic threads weaving through dark synthetic leather. Photographed in sharp macro focus against a dark, smoky void. The neon cyan threads pulse with simulated energy, creating a high-tech cyberpunk vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYtDcywlQuqj0vboKjKYRCHO3TvPR0Dm0BceUSaB56DHUVFShtzWveKqVWYAhzBI-0AL7syqGtCcD2Gh3844t-kI6QluvuxEQ0ZdbKEJj5YRuwtq_IjqlO9tfQ5kSeNztNXRZCC3xIgTufjXb2if8qfU6gzJt8dCko59GUx8XU1denK2P_6z8qHfq6_cJDu7L_USAOUImIuwdHS10Bp1cARyCkdrDhHsNi1K0jwedEutn81ZiFRYoRa6jnc_ekYLCE3TOexcYufTk"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Haptic Core Glove</h3>
+<p class="text-primary-fixed-dim font-bold">$149.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 5 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.6s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Lumina Stylus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A sleek, minimalist digital stylus hovering over a glowing digital canvas. The pen is made of dark obsidian-like material with a single thin strip of cyan light running down its side. The setting is dark, emphasizing the pen's sleek lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeu6qI3fFeZvE-tOivOqN1b8xG4eVj6Zb47PKMX6aiShgj58sBx050BKWx3VuhMtsA-RNjq8hNQxacrySXQfoRf3dABVM8mxOFgvCnEkn8qTrr_BN6ieek6V_S0_0AS3xmkB-gwNMo1CXWCo2igqo_93TsSLJpd7wNvOg1lfhYd3Zu-CpH9IPrOgtaiFCkxh134oCUmfE-E3DMIuixXWyWteZtsfS3ES-7vwQqxxT8xSEOv_fk8A4cWErr8yNfigqXZwhY5-DnHLo"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Lumina Stylus</h3>
+<p class="text-primary-fixed-dim font-bold">$89.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 6 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.7s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="AR Smart Frames" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A pair of augmented reality smart glasses with clear lenses that display faint, complex data overlays. The frames are ultra-thin and metallic, resting on a stark, dark geometrical block. Dramatic, low-key lighting highlights their modern silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX9BjhvQL2S0GVvbzX94mhzGu535nGHPSz8AH7zFbbHj1LCKroZgzDj6Cs45A24xjEyi-GkLJ2XMdMPxOd26nrUfzeob1FWvhQ2m5XRD6t1KX75qFL08c_MjNwkJUm8OPFXp63PZ4Dod3RuG8RAAPFV50NO3-7FPNWkSlUgW0qIxqv3cvrdGoraVimnFWYxqnqq-wkB_EQJAHukukY6KL5cstnGcWo1lfpafmGM88VQJ3grHl2MyRrP6gjDPkaeaeQPHTi5fWJVmc"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">AR Smart Frames</h3>
+<p class="text-primary-fixed-dim font-bold">$349.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 7 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.8s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Quantum Power Bank" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A portable power bank styled as a monolithic black glass block with a luminescent core. The core glows with a soft, pulsating cyan light, visible through the translucent casing. The device sits on a reflective surface in a dark, moody environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrCZXhtiUH9iz32R505j-d-MRCIVHDZjzTjxL19NRgQsXKdu_7EhVCCy0-QPxwULTALg0Qy2zhRLk1ukttp_vPW7Nwx3xykiqHbZYaQieu8AxnttrZVSWvM02X6hrRuI18TqLU834msfhw6Bp1CSht7KCbHWUpaCQXnKpt4rrNkCVtzV2-s_UFENAsz-9U-jr47F3mhrqlxn6zT0JQR-gxDHeZn7BEJ_4fWDoHUpdl_e87pB6Laeu65B-UhYeyOZ2ZXGLGFUqSabU"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Quantum Power Bank</h3>
+<p class="text-primary-fixed-dim font-bold">$129.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+<!-- Product Card 8 -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style="animation-delay: 0.9s;">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="Obsidian Charge Pad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="A futuristic wireless charging pad that looks like a levitating disc of dark obsidian. Faint geometric patterns glow cyan on its surface. The background is a stark, shadowy gradient, emphasizing the product's advanced, minimalist design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChB_7yp-WkQ95jUKt1nudTX-8zyt0rPe764mGxiKOofWO7QGi0z3KOjMKpTMHRktOpR87HOlJYhO56o8HL_0m_HcbKPg9gUPfBL-7aT_laDkjEhMGfM-me0ZtZehnXqcMavbiQ7rbGsP_7l3eAIQTXeIGO0O30iF_Qye1UmaUTnSqLYEYzEouPNW09-2hNt6nURdMsj50xZDPP38mHl1WC_fiHExe3dfw-vB51nun5oL3_ApF6WuzSasLXPrmqqYr13JZ87LaA2g0"/>
+<div class="absolute inset-0 bg-white/5 pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Obsidian Charge Pad</h3>
+<p class="text-primary-fixed-dim font-bold">$79.00</p>
+</div>
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container/20 border border-primary-container/50 text-primary-fixed font-bold transition-all duration-200 neon-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-white/5 dark:bg-black/20 backdrop-blur-[15px] border-t border-white/10 mt-auto">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter text-secondary-fixed font-body-sm text-body-sm">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter">NEON_LUXE</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shop All</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Returns</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+<div class="text-on-surface-variant text-sm">© 2024 NEON_LUXE. All rights reserved.</div>
+</div>
+</footer>
+</body></html>
