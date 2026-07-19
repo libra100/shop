@@ -1,0 +1,53 @@
+[
+  {
+    "category": "紙紮屋",
+    "items": [
+      { "id": "house-1", "name": "迷你日式小屋", "price": 7800, "image": "/house/迷你日式小屋.png" },
+      { "id": "house-2", "name": "清新雅緻", "price": 8800, "image": "/house/清新雅緻.png" },
+      { "id": "house-3", "name": "簡約自在", "price": 18000, "image": "/house/簡約自在.png" },
+      { "id": "house-4", "name": "日式和風", "price": 22000, "image": "/house/日式和風.png" },
+      { "id": "house-5", "name": "現代愜意", "price": 28000, "image": "/house/現代愜意.png" },
+      { "id": "house-6", "name": "樸實浪漫", "price": 28000, "image": "/house/樸實浪漫.png" },
+      { "id": "house-7", "name": "簡約有型", "price": 36000, "image": "/house/簡約有型.png" },
+      { "id": "house-8", "name": "清雅禪風", "price": 36000, "image": "/house/清雅禪風.png" },
+      { "id": "house-9", "name": "歐式典雅", "price": 32000, "image": "/house/歐式典雅.png" },
+      { "id": "house-10", "name": "時尚華麗", "price": 38000, "image": "/house/時尚華麗.png" },
+      { "id": "house-11", "name": "摩登享受", "price": 48000, "image": "/house/摩登享受.png" }
+    ]
+  },
+  {
+    "category": "手機、平板",
+    "items": [
+      { "id": "phone-1", "name": "iPhone", "price": 600, "image": "/phone/iphone.jpg" },
+      { "id": "phone-2", "name": "iPad", "price": 1000, "image": "/phone/ipad.jpg" },
+      { "id": "phone-3", "name": "最新手機", "price": 900, "image": "/phone/手機.png" },
+      { "id": "phone-4", "name": "最新平板", "price": 1200, "image": "/phone/平板.png" }
+    ]
+  },
+  {
+    "category": "手錶、鑽石、項鍊",
+    "items": [
+      { "id": "watch-1", "name": "男仕名錶", "price": 1600, "image": "/watch/手錶.png" },
+      { "id": "watch-2", "name": "經典女錶", "price": 1600, "image": "/watch/手錶2.png" },
+      { "id": "watch-3", "name": "精緻名錶 3", "price": 1600, "image": "/watch/手錶3.png" },
+      { "id": "watch-4", "name": "璀璨鑽石", "price": 380, "image": "/watch/diamond.jpg" }
+    ]
+  },
+  {
+    "category": "龍船",
+    "items": [
+      { "id": "ship-1", "name": "傳統龍船 A", "price": 800, "image": "/ship/1.jpg" },
+      { "id": "ship-2", "name": "精緻龍船 B", "price": 800, "image": "/ship/2.jpg" }
+    ]
+  },
+  {
+    "category": "元寶、金庫",
+    "items": [
+      { "id": "treasure-1", "name": "招財元寶", "price": 400, "image": "/treasure/元寶.png" },
+      { "id": "treasure-2", "name": "傳世寶箱", "price": 1400, "image": "/treasure/寶箱.png" },
+      { "id": "treasure-3", "name": "極品財寶盒", "price": 2400, "image": "/treasure/財寶盒.png" },
+      { "id": "treasure-4", "name": "開運金條", "price": 100, "image": "/treasure/金條.png" },
+      { "id": "treasure-5", "name": "開運美金", "price": 500, "image": "/treasure/money.jpg" }
+    ]
+  }
+]

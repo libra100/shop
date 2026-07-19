@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --primary-crimson: #8B0000;
+  --primary-gold: #B8860B;
+  --bg-cream: #FCF9F2;
+  --text-ink: #1A1A1A;
+  --accent-gold: #D4AF37;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --paper-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
