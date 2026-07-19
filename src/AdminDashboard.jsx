@@ -247,10 +247,15 @@ export default function AdminDashboard() {
                   <label className="block text-sm text-muted mb-1">分類 (Category)</label>
                   <select required value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer">
                     <option value="" disabled hidden>請選擇商品分類</option>
+                    <option value="house" className="bg-surface-container">靈厝 / 房屋 (House)</option>
+                    <option value="vehicle" className="bg-surface-container">交通工具 (Vehicle)</option>
                     <option value="clothes" className="bg-surface-container">服飾 (Clothes)</option>
                     <option value="bag" className="bg-surface-container">包款 (Bag)</option>
-                    <option value="phone" className="bg-surface-container">手機配件 (Phone)</option>
-                    <option value="accessory" className="bg-surface-container">飾品 (Accessory)</option>
+                    <option value="phone" className="bg-surface-container">3C / 手機 (Phone)</option>
+                    <option value="watch" className="bg-surface-container">名錶 (Watch)</option>
+                    <option value="ingots" className="bg-surface-container">金元寶 (Ingots)</option>
+                    <option value="treasure" className="bg-surface-container">財寶 / 金庫 (Treasure)</option>
+                    <option value="ship" className="bg-surface-container">法船 (Ship)</option>
                     <option value="other" className="bg-surface-container">其他 (Other)</option>
                   </select>
                 </div>
