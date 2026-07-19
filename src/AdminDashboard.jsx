@@ -277,17 +277,30 @@ export default function AdminDashboard() {
                       <option value="" disabled hidden>請選擇 {formData.category} 類別的圖片 (或在下方上傳)</option>
                     )}
                     
+                    {/* 1. 從資料夾讀取的既有圖片 */}
                     {existingImages
                       .filter(imgPath => imgPath.startsWith(`/${formData.category}/`))
                       .map((imgPath, i) => (
-                        <option key={i} value={imgPath} className="bg-surface-container">
-                          {imgPath.split('/').pop()}
+                        <option key={`local-${i}`} value={imgPath} className="bg-surface-container">
+                          📂 {imgPath.split('/').pop()}
                         </option>
                       ))
                     }
                     
-                    {formData.imageUrl && formData.imageUrl.startsWith('data:image') && (
-                      <option value={formData.imageUrl} className="bg-surface-container text-primary">已選擇本地上傳的新圖片</option>
+                    {/* 2. 從資料庫中抓取，已經上傳的新圖片 (同分類) */}
+                    {[...new Set(products.filter(p => p.category === formData.category && p.imageUrl && !existingImages.includes(p.imageUrl)).map(p => p.imageUrl))]
+                      .map((url, i) => (
+                        <option key={`db-${i}`} value={url} className="bg-surface-container text-primary">
+                          ☁️ 已上傳: {products.find(p => p.imageUrl === url)?.name || '未命名商品'}
+                        </option>
+                      ))
+                    }
+                    
+                    {/* 3. 如果目前正在上傳新圖片且尚未存檔 */}
+                    {formData.imageUrl && formData.imageUrl.startsWith('data:image') && !products.some(p => p.imageUrl === formData.imageUrl) && (
+                      <option value={formData.imageUrl} className="bg-surface-container text-primary">
+                        ✨ [目前選擇的新圖片]
+                      </option>
                     )}
                   </select>
                   
