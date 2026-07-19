@@ -245,7 +245,14 @@ export default function AdminDashboard() {
                 </div>
                 <div>
                   <label className="block text-sm text-muted mb-1">分類 (Category)</label>
-                  <input required type="text" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="例如: clothes" />
+                  <select required value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled hidden>請選擇商品分類</option>
+                    <option value="clothes" className="bg-surface-container">服飾 (Clothes)</option>
+                    <option value="bag" className="bg-surface-container">包款 (Bag)</option>
+                    <option value="phone" className="bg-surface-container">手機配件 (Phone)</option>
+                    <option value="accessory" className="bg-surface-container">飾品 (Accessory)</option>
+                    <option value="other" className="bg-surface-container">其他 (Other)</option>
+                  </select>
                 </div>
               </div>
               
