@@ -262,8 +262,28 @@ export default function AdminDashboard() {
               </div>
               
               <div>
-                <label className="block text-sm text-muted mb-1">圖片網址 (Image URL)</label>
-                <input required type="url" value={formData.imageUrl} onChange={e => setFormData({...formData, imageUrl: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="https://..." />
+                <label className="block text-sm text-muted mb-1">商品圖片 (Product Image)</label>
+                <input required={!formData.imageUrl} type="file" accept="image/*" onChange={e => {
+                  const file = e.target.files[0];
+                  if (file) {
+                    // Check file size (limit to ~800KB to stay well under Firestore 1MB limit)
+                    if (file.size > 800 * 1024) {
+                      alert("圖片檔案過大！因為直接儲存於資料庫，請選擇小於 800KB 的圖片。");
+                      e.target.value = '';
+                      return;
+                    }
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                      setFormData({...formData, imageUrl: reader.result});
+                    };
+                    reader.readAsDataURL(file);
+                  }
+                }} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-primary/50 transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 cursor-pointer" />
+                {formData.imageUrl && (
+                  <div className="mt-3 relative inline-block">
+                    <img src={formData.imageUrl} alt="Preview" className="h-24 w-24 rounded-lg object-cover border border-white/10 shadow-lg" />
+                  </div>
+                )}
               </div>
               
               <div>
