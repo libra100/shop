@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { db, auth } from './firebase';
+import existingImages from './data/images.json';
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { LogOut, Package, ShoppingCart, Settings, X } from 'lucide-react';
@@ -264,7 +265,15 @@ export default function AdminDashboard() {
               <div>
                 <label className="block text-sm text-muted mb-1">商品圖片 (Product Image)</label>
                 <div className="space-y-3">
-                  <input required type="text" value={formData.imageUrl} onChange={e => setFormData({...formData, imageUrl: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="輸入圖片網址 (例如: /house/xxx.png)..." />
+                  <select value={formData.imageUrl} onChange={e => setFormData({...formData, imageUrl: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled hidden>請選擇既有圖片 (或在下方上傳新圖片)</option>
+                    {existingImages.map((imgPath, i) => (
+                      <option key={i} value={imgPath} className="bg-surface-container">{imgPath}</option>
+                    ))}
+                    {formData.imageUrl && formData.imageUrl.startsWith('data:image') && (
+                      <option value={formData.imageUrl} className="bg-surface-container text-primary">已選擇本地上傳的新圖片</option>
+                    )}
+                  </select>
                   
                   <div className="flex items-center gap-4">
                     <span className="text-xs text-muted">或上傳新圖片：</span>
