@@ -1,13 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { db, auth } from './firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
-import { LogOut, Package, ShoppingCart, Settings } from 'lucide-react';
+import { LogOut, Package, ShoppingCart, Settings, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
   const [activeTab, setActiveTab] = useState('products');
+  
+  // Form & Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [formData, setFormData] = useState({ name: '', price: '', category: '', imageUrl: '', description: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -23,6 +30,71 @@ export default function AdminDashboard() {
   const handleLogout = async () => {
     await signOut(auth);
     navigate('/');
+  };
+
+  // CRUD Functions
+  const handleOpenModal = (product = null) => {
+    if (product) {
+      setEditingProduct(product);
+      setFormData({ 
+        name: product.name || '', 
+        price: product.price || '', 
+        category: product.category || '', 
+        imageUrl: product.imageUrl || '',
+        description: product.description || ''
+      });
+    } else {
+      setEditingProduct(null);
+      setFormData({ name: '', price: '', category: '', imageUrl: '', description: '' });
+    }
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingProduct(null);
+  };
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      const productData = {
+        name: formData.name,
+        price: Number(formData.price),
+        category: formData.category,
+        imageUrl: formData.imageUrl,
+        description: formData.description
+      };
+
+      if (editingProduct) {
+        // Update
+        await updateDoc(doc(db, 'products', editingProduct.id), productData);
+        setProducts(products.map(p => p.id === editingProduct.id ? { ...productData, id: editingProduct.id } : p));
+      } else {
+        // Create
+        const docRef = await addDoc(collection(db, 'products'), productData);
+        setProducts([...products, { ...productData, id: docRef.id }]);
+      }
+      handleCloseModal();
+    } catch (error) {
+      console.error("Error saving product: ", error);
+      alert("儲存失敗，請稍後再試！");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm('確定要刪除這項商品嗎？此動作無法復原。')) {
+      try {
+        await deleteDoc(doc(db, 'products', id));
+        setProducts(products.filter(p => p.id !== id));
+      } catch (error) {
+        console.error("Error deleting product: ", error);
+        alert("刪除失敗，請稍後再試！");
+      }
+    }
   };
 
   return (
@@ -89,7 +161,10 @@ export default function AdminDashboard() {
                   <h2 className="text-3xl font-display-lg text-white mb-2">Inventory Management</h2>
                   <p className="text-muted text-sm">目前共有 {products.length} 項商品在資料庫中。</p>
                 </div>
-                <button className="bg-primary hover:bg-primary-hover text-[#131315] px-6 py-2 rounded-xl font-bold transition-all hover:shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+                <button 
+                  onClick={() => handleOpenModal()} 
+                  className="bg-primary hover:bg-primary-hover text-[#131315] px-6 py-2 rounded-xl font-bold transition-all hover:shadow-[0_0_15px_rgba(0,243,255,0.5)]"
+                >
                   + 新增商品
                 </button>
               </div>
@@ -113,8 +188,8 @@ export default function AdminDashboard() {
                         <td className="p-4 text-white font-medium">{product.name}</td>
                         <td className="p-4 text-primary font-mono">NT$ {product.price.toLocaleString()}</td>
                         <td className="p-4 text-right">
-                          <button className="text-muted hover:text-white px-3 py-1 rounded-md text-sm transition-colors">編輯</button>
-                          <button className="text-muted hover:text-error px-3 py-1 rounded-md text-sm transition-colors ml-2">刪除</button>
+                          <button onClick={() => handleOpenModal(product)} className="text-muted hover:text-white px-3 py-1 rounded-md text-sm transition-colors">編輯</button>
+                          <button onClick={() => handleDelete(product.id)} className="text-muted hover:text-error px-3 py-1 rounded-md text-sm transition-colors ml-2">刪除</button>
                         </td>
                       </tr>
                     ))}
@@ -141,6 +216,61 @@ export default function AdminDashboard() {
           )}
         </div>
       </main>
+
+      {/* Modal for Create / Edit Product */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+          <div className="bg-surface border border-white/10 p-6 rounded-3xl w-full max-w-lg shadow-[0_20px_50px_rgba(0,243,255,0.1)] relative animate-fade-in-up">
+            <button 
+              onClick={handleCloseModal}
+              className="absolute top-6 right-6 text-muted hover:text-white transition-colors"
+            >
+              <X size={24} />
+            </button>
+            
+            <h3 className="text-2xl font-display-lg text-primary mb-6">
+              {editingProduct ? '編輯商品 (Edit Product)' : '新增商品 (New Product)'}
+            </h3>
+            
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm text-muted mb-1">商品名稱 (Name)</label>
+                <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="商品名稱..." />
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-muted mb-1">價格 (Price TWD)</label>
+                  <input required type="number" min="0" value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="0" />
+                </div>
+                <div>
+                  <label className="block text-sm text-muted mb-1">分類 (Category)</label>
+                  <input required type="text" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="例如: clothes" />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm text-muted mb-1">圖片網址 (Image URL)</label>
+                <input required type="url" value={formData.imageUrl} onChange={e => setFormData({...formData, imageUrl: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="https://..." />
+              </div>
+              
+              <div>
+                <label className="block text-sm text-muted mb-1">商品描述 (Description)</label>
+                <textarea rows="3" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="商品詳細介紹..." />
+              </div>
+              
+              <div className="pt-6 flex justify-end gap-3">
+                <button type="button" onClick={handleCloseModal} className="px-6 py-3 text-muted hover:text-white transition-colors">取消</button>
+                <button type="submit" disabled={isSubmitting} className="bg-primary hover:bg-primary-hover text-[#131315] px-8 py-3 rounded-xl font-bold transition-all disabled:opacity-50 hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] flex items-center gap-2">
+                  {isSubmitting ? (
+                    <><span className="w-4 h-4 border-2 border-[#131315] border-t-transparent rounded-full animate-spin" /> 儲存中</>
+                  ) : '儲存 (Save)'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

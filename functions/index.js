@@ -1,6 +1,7 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
-const stripe = require("stripe")(functions.config().stripe.secret);
+const stripeSecret = functions.config().stripe ? functions.config().stripe.secret : "sk_test_placeholder";
+const stripe = require("stripe")(stripeSecret);
 
 admin.initializeApp();
 
