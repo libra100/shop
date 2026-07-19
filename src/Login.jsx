@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { auth } from './firebase';
 import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -16,11 +14,12 @@ export default function Login() {
     setError('');
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
       navigate('/admin'); // Redirect to admin dashboard after successful login
     } catch (err) {
       console.error(err);
-      setError('登入失敗，請檢查帳號密碼。');
+      setError('登入失敗，請稍後再試。');
     } finally {
       setIsLoading(false);
     }
@@ -50,34 +49,6 @@ export default function Login() {
               </div>
             )}
             
-            <div>
-              <label className="block text-sm font-medium text-muted mb-2">
-                電子郵件 (Email)
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-surface-raised/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
-                placeholder="admin@wanxintang.com"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-muted mb-2">
-                密碼 (Password)
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-surface-raised/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
-                placeholder="••••••••"
-                required
-              />
-            </div>
-
             <button
               type="submit"
               disabled={isLoading}
@@ -89,7 +60,7 @@ export default function Login() {
                   AUTHENTICATING...
                 </span>
               ) : (
-                '登入 (LOGIN)'
+                '使用 Google 登入 (Sign in with Google)'
               )}
             </button>
           </form>
