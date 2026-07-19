@@ -265,11 +265,27 @@ export default function AdminDashboard() {
               <div>
                 <label className="block text-sm text-muted mb-1">商品圖片 (Product Image)</label>
                 <div className="space-y-3">
-                  <select value={formData.imageUrl} onChange={e => setFormData({...formData, imageUrl: e.target.value})} className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer">
-                    <option value="" disabled hidden>請選擇既有圖片 (或在下方上傳新圖片)</option>
-                    {existingImages.map((imgPath, i) => (
-                      <option key={i} value={imgPath} className="bg-surface-container">{imgPath}</option>
-                    ))}
+                  <select 
+                    value={formData.imageUrl} 
+                    onChange={e => setFormData({...formData, imageUrl: e.target.value})} 
+                    className="w-full bg-surface-container border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer"
+                    disabled={!formData.category}
+                  >
+                    {!formData.category ? (
+                      <option value="" disabled hidden>請先在上方選擇「分類 (Category)」</option>
+                    ) : (
+                      <option value="" disabled hidden>請選擇 {formData.category} 類別的圖片 (或在下方上傳)</option>
+                    )}
+                    
+                    {existingImages
+                      .filter(imgPath => imgPath.startsWith(`/${formData.category}/`))
+                      .map((imgPath, i) => (
+                        <option key={i} value={imgPath} className="bg-surface-container">
+                          {imgPath.split('/').pop()}
+                        </option>
+                      ))
+                    }
+                    
                     {formData.imageUrl && formData.imageUrl.startsWith('data:image') && (
                       <option value={formData.imageUrl} className="bg-surface-container text-primary">已選擇本地上傳的新圖片</option>
                     )}
