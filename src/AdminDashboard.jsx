@@ -104,9 +104,12 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <aside className="w-64 bg-surface/50 border-r border-white/10 p-6 flex flex-col backdrop-blur-xl">
         <div className="mb-12">
-          <h1 className="text-2xl font-display-lg text-primary tracking-tighter">
-            ADMIN_PANEL
-          </h1>
+          <div className="flex items-center gap-3 mb-2">
+            <img src="/logo.jpg" alt="萬鑫堂" className="h-8 object-contain" />
+            <h1 className="text-2xl font-display-lg text-primary tracking-tighter">
+              萬鑫堂 後台
+            </h1>
+          </div>
           <p className="text-xs text-muted font-mono mt-1">v1.0.0 // SYSTEM ACTIVE</p>
         </div>
 

@@ -35,7 +35,9 @@ export default function ProductsList({ onOpenCart }) {
 
 {/*  TopNavBar  */}
 <nav className="fixed top-0 w-full z-50 bg-white/10 dark:bg-black/10 backdrop-blur-[15px] border-b border-white/15 shadow-sm text-primary-fixed dark:text-primary-fixed-dim font-body-lg text-body-lg flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 transition-transform duration-200">
-<div className="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary dark:text-primary-fixed">NEON_LUXE</div>
+          <div className="flex items-center">
+            <img src="/logo.jpg" alt="萬鑫堂" className="h-12 md:h-16 object-contain" />
+          </div>
 <div className="flex gap-6 items-center relative">
 <span 
   onClick={onOpenCart}
@@ -70,7 +72,7 @@ export default function ProductsList({ onOpenCart }) {
   products.map((product, index) => (
     <div key={product.id} className="glass-card rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.02] hover:border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] opacity-0 animate-fade-in-up group relative overflow-hidden" style={{ animationDelay: `${0.2 + (index * 0.05)}s` }}>
       <div className="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high flex items-center justify-center">
-        <img alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" src={product.imageUrl} />
+        <img alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 opacity-90" src={product.imageUrl} />
         <div className="absolute inset-0 bg-white/5 pointer-events-none"></div>
         {index < 2 && <span className="absolute top-2 left-2 px-2 py-1 bg-white/20 backdrop-blur-md rounded-full font-label-caps text-label-caps text-white border border-white/20">NEW</span>}
       </div>
@@ -92,14 +94,14 @@ export default function ProductsList({ onOpenCart }) {
 {/*  Footer  */}
 <footer className="w-full py-12 bg-white/5 dark:bg-black/20 backdrop-blur-[15px] border-t border-white/10 mt-auto">
 <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter text-secondary-fixed font-body-sm text-body-sm">
-<div className="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter">NEON_LUXE</div>
+            <img src="/logo.jpg" alt="萬鑫堂" className="h-12 object-contain opacity-80 hover:opacity-100 transition-opacity" />
 <div className="flex flex-wrap justify-center gap-6">
 <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Shop All</a>
 <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Returns</a>
 <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
 <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
 </div>
-<div className="text-on-surface-variant text-sm">© 2024 NEON_LUXE. All rights reserved.</div>
+          <div className="text-on-surface-variant text-sm">© 2024 萬鑫堂 (Wanxin Tang). All rights reserved.</div>
 </div>
 </footer>
 
