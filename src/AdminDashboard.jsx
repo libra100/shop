@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [activeTab, setActiveTab] = useState('products');
   
   // Form & Modal State
@@ -18,15 +19,51 @@ export default function AdminDashboard() {
   
   const navigate = useNavigate();
 
+  const fetchOrders = async () => {
+    try {
+      const querySnapshot = await getDocs(collection(db, 'orders'));
+      const orderList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      // Sort newest first
+      orderList.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      setOrders(orderList);
+    } catch (err) {
+      console.error('Error fetching orders:', err);
+    }
+  };
+
   useEffect(() => {
     const fetchProducts = async () => {
-      const querySnapshot = await getDocs(collection(db, 'products'));
-      const productList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setProducts(productList);
+      try {
+        const querySnapshot = await getDocs(collection(db, 'products'));
+        const productList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setProducts(productList);
+      } catch (err) {
+        console.error('Error fetching products:', err);
+      }
     };
 
     fetchProducts();
+    fetchOrders();
   }, []);
+
+  const handleUpdateOrderStatus = async (orderId, newStatus) => {
+    try {
+      await updateDoc(doc(db, 'orders', orderId), { status: newStatus });
+      setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
+    } catch (err) {
+      alert('更新訂單狀態失敗：' + err.message);
+    }
+  };
+
+  const handleDeleteOrder = async (orderId) => {
+    if (!window.confirm('確定要刪除這筆訂單嗎？')) return;
+    try {
+      await deleteDoc(doc(db, 'orders', orderId));
+      setOrders(prev => prev.filter(o => o.id !== orderId));
+    } catch (err) {
+      alert('刪除訂單失敗：' + err.message);
+    }
+  };
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -204,10 +241,107 @@ export default function AdminDashboard() {
           )}
 
           {activeTab === 'orders' && (
-            <div className="flex flex-col items-center justify-center h-[60vh] text-center border-2 border-dashed border-white/10 rounded-3xl bg-surface/10">
-              <ShoppingCart size={48} className="text-muted mb-4 opacity-50" />
-              <h2 className="text-xl text-white mb-2">Orders Module</h2>
-              <p className="text-muted max-w-md">訂單模組尚未啟用。Stripe Webhook 串接完成後，使用者的訂單將自動顯示於此處。</p>
+            <div>
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-white">訂單列表 (Orders Management)</h2>
+                  <p className="text-xs text-muted mt-1">即時查看消費者提交的訂單與配送資訊</p>
+                </div>
+                <button 
+                  onClick={fetchOrders}
+                  className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs transition-colors flex items-center gap-1"
+                >
+                  ↻ 重新整理訂單
+                </button>
+              </div>
+
+              {orders.length === 0 ? (
+                <div className="flex flex-col items-center justify-center h-[50vh] text-center border-2 border-dashed border-white/10 rounded-3xl bg-surface/10">
+                  <ShoppingCart size={48} className="text-muted mb-4 opacity-50" />
+                  <h2 className="text-xl text-white mb-2">尚無任何訂單</h2>
+                  <p className="text-muted max-w-md">目前還沒有顧客提交訂單。當顧客在前台送出訂單後，將會即時顯示於此處。</p>
+                </div>
+              ) : (
+                <div className="bg-surface/50 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-white/10 bg-white/5 text-muted text-xs uppercase tracking-wider">
+                          <th className="p-4">訂單編號 / 時間</th>
+                          <th className="p-4">訂購人資訊</th>
+                          <th className="p-4">訂購品項</th>
+                          <th className="p-4">總金額</th>
+                          <th className="p-4">付款方式</th>
+                          <th className="p-4">訂單狀態</th>
+                          <th className="p-4 text-right">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/10 text-sm">
+                        {orders.map((order) => (
+                          <tr key={order.id} className="hover:bg-white/5 transition-colors">
+                            <td className="p-4">
+                              <div className="font-mono text-xs text-primary font-bold">{order.id.slice(0, 8)}...</div>
+                              <div className="text-xs text-muted mt-1">
+                                {order.createdAt ? new Date(order.createdAt).toLocaleString('zh-TW') : '未知時間'}
+                              </div>
+                            </td>
+                            <td className="p-4">
+                              <div className="font-bold text-white">{order.customerInfo?.name || '未填寫'}</div>
+                              <div className="text-xs text-muted">{order.customerInfo?.phone}</div>
+                              <div className="text-xs text-muted/80 max-w-xs truncate" title={order.customerInfo?.address}>
+                                📍 {order.customerInfo?.address}
+                              </div>
+                            </td>
+                            <td className="p-4">
+                              <div className="space-y-1">
+                                {order.items?.map((item, idx) => (
+                                  <div key={idx} className="text-xs text-white/90">
+                                    • {item.name} <span className="text-primary font-bold">x{item.number}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </td>
+                            <td className="p-4 font-mono font-bold text-primary">
+                              NT$ {Math.round(order.totalAmount || 0).toLocaleString()}
+                            </td>
+                            <td className="p-4 text-xs text-white">
+                              <span className="px-2 py-1 bg-white/10 rounded-md border border-white/10">
+                                {order.customerInfo?.paymentMethod || '轉帳付款'}
+                              </span>
+                            </td>
+                            <td className="p-4">
+                              <select
+                                value={order.status || '待處理'}
+                                onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value)}
+                                className={`text-xs font-bold px-3 py-1.5 rounded-lg border focus:outline-none cursor-pointer ${
+                                  order.status === '已完成' 
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' 
+                                    : order.status === '已出貨'
+                                    ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+                                    : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                                }`}
+                              >
+                                <option value="待處理" className="bg-surface text-amber-300">待處理</option>
+                                <option value="已確認" className="bg-surface text-blue-300">已確認</option>
+                                <option value="已出貨" className="bg-surface text-cyan-300">已出貨</option>
+                                <option value="已完成" className="bg-surface text-emerald-300">已完成</option>
+                              </select>
+                            </td>
+                            <td className="p-4 text-right">
+                              <button 
+                                onClick={() => handleDeleteOrder(order.id)}
+                                className="text-xs text-muted hover:text-error transition-colors px-2 py-1"
+                              >
+                                刪除
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
